@@ -2,7 +2,7 @@
 
 University library study room booking frontend built with React, Vite, Tailwind CSS, and Framer Motion.
 
-Live Site URL: `https://your-live-site.vercel.app` (replace after deploying to Vercel)
+Live Site URL: `https://studynook-client-xbce.vercel.app` (replace after deploying to Vercel)
 
 ## Key Features
 

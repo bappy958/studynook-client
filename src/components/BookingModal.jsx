@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Calendar, Clock, ChevronLeft, ChevronRight } from 'lucide-react';
 import api from '../api/axiosClient';
-import { useAuth } from '../context/AuthContext';
+import { useAuthSafe } from '../context/AuthContext';
 import { toast } from 'react-hot-toast';
 
 export default function BookingModal({ isOpen, onClose, room }) {
-  const { user } = useAuth();
+  const { user } = useAuthSafe();
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
   const [startTime, setStartTime] = useState('09:00');
   const [endTime, setEndTime] = useState('11:00');

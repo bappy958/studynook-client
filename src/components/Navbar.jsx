@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuthSafe } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { Moon, Sun, LogOut, User, Plus, BookOpen } from 'lucide-react';
 
@@ -9,7 +9,7 @@ const navLinks = [
 ];
 
 export default function Navbar() {
-  const { user, isAuthenticated, logout, isCheckingAuth } = useAuth();
+  const { user, isAuthenticated, logout, isCheckingAuth } = useAuthSafe();
   const { toggleTheme } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();

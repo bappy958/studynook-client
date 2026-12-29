@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuthSafe } from '../context/AuthContext';
 import { toast } from 'react-hot-toast';
 import api from '../api/axiosClient';
 import ConfirmationModal from '../components/ConfirmationModal';
@@ -10,7 +9,7 @@ export default function MyListings() {
   const [loading, setLoading] = useState(true);
   const [deleteId, setDeleteId] = useState(null);
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user } = useAuthSafe();
 
   useEffect(() => {
     api.get('/my-listings').then((res) => {

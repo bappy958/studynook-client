@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuthSafe } from '../context/AuthContext';
 import { toast } from 'react-hot-toast';
 import api from '../api/axiosClient';
 
@@ -12,7 +12,7 @@ export default function AddRoom() {
   });
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user } = useAuthSafe();
 
   const handleSubmit = async (e) => {
     e.preventDefault();

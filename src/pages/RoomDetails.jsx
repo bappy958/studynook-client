@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuthSafe } from '../context/AuthContext';
 import { toast } from 'react-hot-toast';
 import { Mail, Phone, Clock, Users, Edit, Trash2, Calendar } from 'lucide-react';
 import BookingModal from '../components/BookingModal';
@@ -11,7 +11,7 @@ export default function RoomDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const { user } = useAuth();
+  const { user } = useAuthSafe();
   const [room, setRoom] = useState(null);
   const [loading, setLoading] = useState(true);
   const [bookingOpen, setBookingOpen] = useState(false);
@@ -143,16 +143,6 @@ export default function RoomDetails() {
               </button>
             )}
           </div>
-
-          <BookingModal isOpen={bookingOpen} onClose={() => setBookingOpen(false)} room={room} />
-          <ConfirmationModal
-            isOpen={deleteOpen}
-            onClose={() => setDeleteOpen(false)}
-            onConfirm={handleDelete}
-            title="Delete Room"
-            content="Are you sure you want to delete this room? This cannot be undone."
-            confirmLabel="Delete"
-          />
         </div>
       </div>
 

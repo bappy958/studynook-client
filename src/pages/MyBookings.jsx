@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useAuth } from '../context/AuthContext';
+import { useAuthSafe } from '../context/AuthContext';
 import { toast } from 'react-hot-toast';
 import api from '../api/axiosClient';
 import ConfirmationModal from '../components/ConfirmationModal';
@@ -8,7 +8,7 @@ export default function MyBookings() {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [cancelId, setCancelId] = useState(null);
-  const { user } = useAuth();
+  const { user } = useAuthSafe();
 
   useEffect(() => {
     api.get('/bookings/my-bookings').then((res) => {
