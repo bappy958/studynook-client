@@ -10,31 +10,40 @@ import AddRoom from './pages/AddRoom';
 import MyListings from './pages/MyListings';
 import MyBookings from './pages/MyBookings';
 import NotFound from './pages/NotFound';
-import { useAuth } from './context/AuthContext';
+import { AuthProvider, useAuthSafe } from './context/AuthContext';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
 function ProtectedRoute({ children }) {
-  const { isAuthenticated, isCheckingAuth } = useAuth();
+  const { isAuthenticated, isCheckingAuth, user } = useAuthSafe();
   if (isCheckingAuth) return null;
   if (!isAuthenticated) return <Navigate to="/login" replace />;
   return children;
 }
 
+function wrap(element) {
+  return element;
+}
+
 export default function App() {
   return (
-    <BrowserRouter>
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/rooms" element={<Rooms />} />
-        <Route path="/rooms/:id" element={<RoomDetails />} />
-        <Route path="/add-room" element={<ProtectedRoute><AddRoom /></ProtectedRoute>} />
-        <Route path="/my-listings" element={<ProtectedRoute><MyListings /></ProtectedRoute>} />
-        <Route path="/my-bookings" element={<ProtectedRoute><MyBookings /></ProtectedRoute>} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-      <Footer />
-    </BrowserRouter>
+    <ErrorBoundary>
+      <AuthProvider>
+        <BrowserRouter>
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/rooms" element={<Rooms />} />
+            <Route path="/rooms/:id" element={<RoomDetails />} />
+            <Route path="/add-room" element={<ProtectedRoute><AddRoom /></ProtectedRoute>} />
+            <Route path="/my-listings" element={<ProtectedRoute><MyListings /></ProtectedRoute>} />
+            <Route path="/my-bookings" element={<ProtectedRoute><MyBookings /></ProtectedRoute>} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+          <Footer />
+        </BrowserRouter>
+      </AuthProvider>
+    </ErrorBoundary>
   );
 }
