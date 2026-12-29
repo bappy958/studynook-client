@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #16302B;
+  --color-ink-dark: #0d1f19;
+  --color-brass: #B87D3B;
+  --color-brass-dark: #D49A52;
+  --color-bg-default: #F7F5F0;
+  --color-bg-dark: #111917;
+  --color-surface-default: #FFFFFF;
+  --color-surface-dark: #192421;
+  --color-border-default: #E2DDD3;
+  --color-border-dark: #2d3a35;
+  --color-text-default: #16302B;
+  --color-text-dark: #F0EDE6;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg-default text-text-default transition-colors duration-300;
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #16302B;
+  }
+
+  .dark body {
+    @apply bg-bg-dark text-text-dark;
+  }
+
+  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+    color: #F0EDE6;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface-default rounded-2xl border border-border-default overflow-hidden transition-all duration-300;
+    @apply dark:bg-surface-dark dark:border-border-dark;
+  }
+
+  .btn-primary {
+    @apply bg-ink text-white px-6 py-3 rounded-xl font-medium transition-all duration-200 hover:bg-ink-dark active:scale-95 focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply border-2 border-border-default text-ink px-6 py-3 rounded-xl font-medium transition-all duration-200 hover:bg-ink hover:text-white active:scale-95 focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2;
+  }
+
+  .btn-accent {
+    @apply bg-brass text-white px-6 py-3 rounded-xl font-medium transition-all duration-200 hover:bg-brass-dark active:scale-95 focus:outline-none focus:ring-2 focus:ring-brass focus:ring-offset-2;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-border-default bg-surface-default text-text-default transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brass focus:border-transparent;
+    @apply dark:bg-surface-dark dark:border-border-dark dark:text-text-dark dark:focus:ring-brass-dark;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-ink mb-2;
+    @apply dark:text-text-dark;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
