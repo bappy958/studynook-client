@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuthSafe } from '../context/AuthContext';
 import { toast } from 'react-hot-toast';
 import { Mail, Lock, User } from 'lucide-react';
 
@@ -10,7 +10,7 @@ export default function Register() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  const { register } = useAuth();
+  const { register } = useAuthSafe();
 
   const from = location.state?.from?.pathname || '/';
 
